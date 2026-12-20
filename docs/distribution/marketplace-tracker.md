@@ -1,8 +1,10 @@
 # BuildBetter marketplace tracker
 
-Last verified: 2026-12-20. This tracker records the public evidence and the
-remaining action for each distribution surface. A scan, a GitHub merge, or a
-prepared form does not count as marketplace approval.
+Repository and PR status verified: 2026-12-20. The latest direct Anthropic and
+OpenAI portal readback in the available publisher session was 2026-12-04. This
+tracker records the public evidence and remaining action for each distribution
+surface. A scan, a GitHub merge, or a prepared form does not count as
+marketplace approval.
 
 ## Submitted, in review, or live
 
