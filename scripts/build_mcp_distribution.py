@@ -16,7 +16,7 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_ENDPOINT = 'https://mcp.buildbetter.app'
 PUBLIC_FILES = (
-    'LICENSE', 'server.json', '.cursor-plugin/marketplace.json', 'distribution/README.md',
+    'LICENSE', 'server.json', 'gemini-extension.json', '.cursor-plugin/marketplace.json', 'distribution/README.md',
     'distribution/APPLICATIONS.md',
     'distribution/submissions.json', 'distribution/REVIEWER-INSTRUCTIONS.md',
     'distribution/assets/README.md',

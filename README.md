@@ -67,6 +67,25 @@ Connected Apps, Meta, Microsoft 365, Salesforce and AWS preparation, see the
 `python3 scripts/build_mcp_distribution.py`. Provider registration, native-host
 QA and marketplace approval are separate from building the package.
 
+### Option F: Gemini CLI extension
+
+This repository is also a Gemini CLI extension. Its root
+[`gemini-extension.json`](gemini-extension.json) adds the production BuildBetter
+MCP server over Streamable HTTP; Gemini CLI discovers the existing `skills/`
+directory as bundled agent skills. Install it directly from the public
+repository:
+
+```bash
+gemini extensions install https://github.com/buildbetter-app/skills
+```
+
+Gemini CLI handles OAuth discovery when the MCP server returns its authorization
+challenge. The extension does not embed credentials or API keys. The gallery
+indexes public repositories with the `gemini-cli-extension` topic after the
+manifest is on the default branch; see the
+[marketplace tracker](docs/distribution/marketplace-tracker.md) for submission
+state.
+
 ### 3. Use them
 
 Skills are installed into your AI coding agent. On platforms with slash commands (Claude Code, Codex, Gemini):
