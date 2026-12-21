@@ -6,6 +6,9 @@ plugin already exists from [skills #14](https://github.com/buildbetter-app/skill
 All channels reuse `https://mcp.buildbetter.app` with per-user OAuth. A BuildBetter
 account and access to an authorized workspace are required.
 
+For current submission state and exact blockers, see the
+[marketplace tracker](../docs/distribution/marketplace-tracker.md).
+
 Use the [application packet](APPLICATIONS.md) for submission fields, public OAuth
 details, reviewer requirements and the remaining account-specific inputs.
 
@@ -47,6 +50,7 @@ Build**, load the existing plugin directory with the official client's
 | Official MCP Registry | Root `server.json`, remote-only entry `io.github.buildbetter-app/buildbetter` | Check existing entries, prove namespace ownership, authorize publication, publish and read back the exact version | [Remote servers](https://modelcontextprotocol.io/registry/remote-servers) |
 | Grok | Existing portable plugin and custom MCP setup | Native-host sign-in/tool-call QA; confirm xAI catalog submission route. Custom connections and public catalog distribution are separate | [Connectors](https://docs.x.ai/grok/connectors), [plugins](https://docs.x.ai/build/features/skills-plugins-marketplaces) |
 | Cursor Marketplace | `.cursor-plugin/marketplace.json`, `plugins/buildbetter-grok` | Native installation QA, submit public repo and plugin path at [Publish](https://cursor.com/marketplace/publish), await review | [Submission requirements](https://cursor.com/docs/reference/plugins) |
+| Gemini CLI extension gallery | Root `gemini-extension.json`, existing `skills/` tree and remote MCP entry | Merge the manifest, add the `gemini-cli-extension` GitHub topic, then verify daily gallery indexing and `gemini extensions install` | [Release guide](https://geminicli.com/docs/extensions/releasing/), [extension reference](https://geminicli.com/docs/extensions/reference/) |
 | Google Connected Apps | `google/listing.json`, shared endpoint | Preview admission at [Connected Console](https://connected.google.com), owner-accepted terms, domain verification, 512px icon, authenticated compatibility and seeded review access | [Prerequisites](https://developers.google.com/connected-apps/gpc/prerequisites), [registration](https://developers.google.com/connected-apps/gpc/perform-the-steps) |
 | Meta Muse / Meta AI | Shared listing copy and permissioned MCP | Confirm product-specific admission and connector contract through the official early-access route; do not assume the Meta AI preview is Muse catalog admission | [Meta AI Connectors](https://dev.meta.ai/products/connectors), [developer FAQ](https://developers.meta.com/wearables/faq/) |
 | Microsoft 365 Agent Store | Declarative agent, OAuth MCP wrapper and app ZIP builder | Registered app/vault IDs, publisher icons, tenant sideload QA, publisher verification, Partner Center review | [Dynamic MCP discovery](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery), [Agent Store](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-agent-store) |
