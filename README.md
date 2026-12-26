@@ -129,6 +129,7 @@ bb-skills install trust-but-verify
 | `testing` | app-navigator, trust-but-verify, generate-tests | Browser-based verification and Playwright test generation |
 | `smart-tags` | buildbetter-create-smart-tag, buildbetter-backfill-smart-tag, buildbetter-review-improve-smart-tag | Create, evaluate, backfill, and improve BuildBetter Smart Tags |
 | `support` | buildbetter-customer-issue-triage | Evidence-backed customer issue triage and handoff |
+| `self-improvement` | steering-capture, steering-review, pr-review-retrospective | Capture user steering, promote durable guidance, and self-coach from PR review history (uses `~/.bb/`) |
 
 ## Platform support
 
@@ -185,6 +186,14 @@ bb-skills install trust-but-verify
 | Skill | Description |
 |-------|-------------|
 | [buildbetter-customer-issue-triage](skills/support/buildbetter-customer-issue-triage/) | Triage, investigate, resolve, and communicate customer issues |
+
+### self-improvement
+
+| Skill | Description |
+|-------|-------------|
+| [steering-capture](skills/self-improvement/steering-capture/) | Capture a user steering signal as a structured note under `~/.bb/steering-notes/` and apply the smallest durable adaptation |
+| [steering-review](skills/self-improvement/steering-review/) | Periodic review that clusters, scores, and promotes pending steering notes into `~/.claude/CLAUDE.md`, `~/.claude/rules/`, and `~/.claude/skills/` |
+| [pr-review-retrospective](skills/self-improvement/pr-review-retrospective/) | Pull your PR review history via `gh`, cluster reviewer feedback by theme, and auto-emit steering notes for recurring patterns |
 
 ## BuildBetter workspaces
 
