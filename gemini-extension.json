@@ -1,0 +1,10 @@
+{
+  "name": "buildbetter-skills",
+  "version": "0.1.0",
+  "description": "BuildBetter customer research skills and a permissioned MCP server for Gemini CLI.",
+  "mcpServers": {
+    "buildbetter": {
+      "httpUrl": "https://mcp.buildbetter.app"
+    }
+  }
+}

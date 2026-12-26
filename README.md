@@ -1,4 +1,4 @@
-# BB-Skills
+# BuildBetter Skills
 
 **AI coding skills enriched with BuildBetter customer evidence.**
 
@@ -6,20 +6,20 @@
 
 ## What is this?
 
-BB-Skills is a collection of AI coding skills you can install into your favorite AI coding agent. Pick the skills you need -- install only the packs that matter for your workflow. BB-Skills works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and Amazon Q.
+BuildBetter Skills is a collection of AI coding skills you can install into your favorite AI coding agent. Pick the skills you need -- install only the packs that matter for your workflow. BuildBetter Skills works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and Amazon Q.
 
 ## Quick start
 
 ### Option A: npx (fastest, no install)
 
 ```bash
-npx skills add buildbetter-app/BB-Skills
+npx skills add buildbetter-app/skills
 ```
 
 Or install a specific skill:
 
 ```bash
-npx skills add buildbetter-app/BB-Skills --skill trust-but-verify
+npx skills add buildbetter-app/skills --skill trust-but-verify
 ```
 
 ### Option B: bb-skills CLI (pack-based install)
@@ -30,6 +30,61 @@ bb-skills install spec-workflow    # spec-driven development skills
 bb-skills install testing          # browser testing skills
 bb-skills install all              # everything
 ```
+
+### Option C: Codex plugin package
+
+This repo also includes a Codex plugin package at `plugins/skills/` plus a repo-local marketplace entry at `.agents/plugins/marketplace.json`. The plugin bundles the same BuildBetter Skills prompts for Codex and includes Playwright MCP wiring for the browser-testing skills.
+
+```bash
+codex plugin marketplace add buildbetter-app/skills --ref main --sparse .agents/plugins --sparse plugins/skills --sparse plugins/buildbetter-codex
+codex plugin add skills@buildbetter
+```
+
+### Option D: BuildBetter MCP/CLI plugins
+
+This repo includes separate BuildBetter MCP/CLI plugins for Codex and Claude Code under `plugins/buildbetter-codex/` and `plugins/buildbetter-claude/`. They include BuildBetter-specific skills for MCP routing, customer voice, synthetic research, native surveys, Smart Tags, project triage, and knowledge gaps. They are separate packages because Codex and Claude Code use different plugin manifest directories and remote MCP config schemas.
+
+Codex:
+
+```bash
+codex plugin marketplace add buildbetter-app/skills --ref main --sparse .agents/plugins --sparse plugins/skills --sparse plugins/buildbetter-codex
+codex plugin add buildbetter@buildbetter
+```
+
+Claude Code:
+
+```bash
+claude plugin marketplace add buildbetter-app/skills --sparse .claude-plugin plugins/buildbetter-claude
+claude plugin install buildbetter@buildbetter
+```
+
+### Option E: Grok, Cursor and MCP marketplaces
+
+The existing [Grok/Cursor plugin](plugins/buildbetter-grok/) uses BuildBetter's
+production MCP and nine public research workflows. For the MCP Registry, Google
+Connected Apps, Meta, Microsoft 365, Salesforce and AWS preparation, see the
+[distribution guide](distribution/README.md). Build a reproducible kit with
+`python3 scripts/build_mcp_distribution.py`. Provider registration, native-host
+QA and marketplace approval are separate from building the package.
+
+### Option F: Gemini CLI extension
+
+This repository is also a Gemini CLI extension. Its root
+[`gemini-extension.json`](gemini-extension.json) adds the production BuildBetter
+MCP server over Streamable HTTP; Gemini CLI discovers the existing `skills/`
+directory as bundled agent skills. Install it directly from the public
+repository:
+
+```bash
+gemini extensions install https://github.com/buildbetter-app/skills
+```
+
+Gemini CLI handles OAuth discovery when the MCP server returns its authorization
+challenge. The extension does not embed credentials or API keys. The gallery
+indexes public repositories with the `gemini-cli-extension` topic after the
+manifest is on the default branch; see the
+[marketplace tracker](docs/distribution/marketplace-tracker.md) for submission
+state.
 
 ### 3. Use them
 
@@ -72,6 +127,8 @@ bb-skills install trust-but-verify
 | `core` | bb-skills-update | Update checker (auto-included) |
 | `spec-workflow` | bb-specify, bb-plan, bb-review, bb-tasks, bb-clarify, bb-analyze, bb-checklist, bb-constitution, bb-implement | BuildBetter-enriched spec-driven development |
 | `testing` | app-navigator, trust-but-verify, generate-tests | Browser-based verification and Playwright test generation |
+| `smart-tags` | buildbetter-create-smart-tag, buildbetter-backfill-smart-tag, buildbetter-review-improve-smart-tag | Create, evaluate, backfill, and improve BuildBetter Smart Tags |
+| `support` | buildbetter-customer-issue-triage | Evidence-backed customer issue triage and handoff |
 | `self-improvement` | steering-capture, steering-review, pr-review-retrospective | Capture user steering, promote durable guidance, and self-coach from PR review history (uses `~/.bb/`) |
 
 ## Platform support
@@ -92,7 +149,7 @@ bb-skills install trust-but-verify
 
 | Skill | Description |
 |-------|-------------|
-| [bb-skills-update](skills/core/bb-skills-update/) | Checks for available BB-Skills updates via GitHub releases |
+| [bb-skills-update](skills/core/bb-skills-update/) | Checks for available BuildBetter Skills updates via GitHub releases |
 
 ### spec-workflow
 
@@ -116,6 +173,20 @@ bb-skills install trust-but-verify
 | [trust-but-verify](skills/testing/trust-but-verify/) | Verify UI/UX and functionality match the original plan |
 | [generate-tests](skills/testing/generate-tests/) | Generate reusable Playwright test files from the app map |
 
+### smart-tags
+
+| Skill | Description |
+|-------|-------------|
+| [buildbetter-create-smart-tag](skills/smart-tags/buildbetter-create-smart-tag/) | Create or configure a Smart Tag and run a bounded evaluation |
+| [buildbetter-backfill-smart-tag](skills/smart-tags/buildbetter-backfill-smart-tag/) | Preview and run a bounded Smart Tag backfill |
+| [buildbetter-review-improve-smart-tag](skills/smart-tags/buildbetter-review-improve-smart-tag/) | Review evaluation cases and run a prompt-improvement regression |
+
+### support
+
+| Skill | Description |
+|-------|-------------|
+| [buildbetter-customer-issue-triage](skills/support/buildbetter-customer-issue-triage/) | Triage, investigate, resolve, and communicate customer issues |
+
 ### self-improvement
 
 | Skill | Description |
@@ -123,6 +194,17 @@ bb-skills install trust-but-verify
 | [steering-capture](skills/self-improvement/steering-capture/) | Capture a user steering signal as a structured note under `~/.bb/steering-notes/` and apply the smallest durable adaptation |
 | [steering-review](skills/self-improvement/steering-review/) | Periodic review that clusters, scores, and promotes pending steering notes into `~/.claude/CLAUDE.md`, `~/.claude/rules/`, and `~/.claude/skills/` |
 | [pr-review-retrospective](skills/self-improvement/pr-review-retrospective/) | Pull your PR review history via `gh`, cluster reviewer feedback by theme, and auto-emit steering notes for recurring patterns |
+
+## BuildBetter workspaces
+
+Synced into BuildBetter workspaces as "BuildBetter Skills".
+
+Every BuildBetter workspace gets this repository as a GitHub Skill Set source
+(Mirror mode): one "BuildBetter Skills" Skill Set whose folders follow this
+repository. `plugins/buildbetter-claude`, `plugins/buildbetter-grok`,
+`plugins/skills`, `skills/core` and `skills/support` are left out, and
+`bob/skills` reaches only workspaces with BOB. A merge to `main` updates every
+workspace, so skill changes here need PR review.
 
 ## BuildBetter integration
 
@@ -160,7 +242,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding skills, writing 
 
 ## Acknowledgments
 
-BB-Skills was inspired by and originally derived from [github/spec-kit](https://github.com/github/spec-kit) (MIT License). BuildBetter has significantly extended the original with customer evidence integration, browser testing skills, multi-platform support, and a skill management CLI.
+BuildBetter Skills was inspired by and originally derived from [github/spec-kit](https://github.com/github/spec-kit) (MIT License). BuildBetter has significantly extended the original with customer evidence integration, browser testing skills, multi-platform support, and a skill management CLI.
 
 ## License
 

@@ -1,0 +1,27 @@
+{
+  "name": "buildbetter",
+  "displayName": "BuildBetter",
+  "version": "0.6.3",
+  "description": "Use BuildBetter's MCP server, bb CLI, and product-operations skills from Claude Code.",
+  "author": {
+    "name": "BuildBetter",
+    "email": "eng@buildbetter.app",
+    "url": "https://github.com/buildbetter-app"
+  },
+  "homepage": "https://github.com/buildbetter-app/skills",
+  "repository": "https://github.com/buildbetter-app/skills",
+  "license": "MIT",
+  "keywords": [
+    "buildbetter",
+    "mcp",
+    "cli",
+    "product-ops",
+    "customer-signals",
+    "research"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "defaultEnabled": false,
+  "privacyPolicyUrl": "https://docs.buildbetter.ai/pages/Legal/privacy-policy",
+  "icon": "./.claude-plugin/icon.png"
+}
